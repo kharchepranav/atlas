@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore engineering notes and inspect keyword, semantic and hybrid search results side by side.">
+  <title>Atlas · Engineering search</title>
+  <link rel="icon" href="atlas.svg">
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="app.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="./" aria-label="Atlas home"><img alt="" src="atlas.svg">Atlas</a>
+      <nav aria-label="Main">
+        <a href="#search" aria-current="page"><i data-icon="search"></i>Search</a>
+        <a href="#benchmark"><i data-icon="chart"></i>Benchmark</a>
+      </nav>
+      <span class="status" id="status">Connecting</span>
+      <button class="api" id="api"><i data-icon="code"></i>API</button>
+    </div>
+  </header>
+  <main>
+    <div id="explore">
+      <div class="hero">
+        <canvas id="terrain" aria-hidden="true"></canvas>
+        <div class="wrap">
+          <h1>Search engineering notes</h1>
+          <form id="searchForm" role="search">
+            <i data-icon="search"></i>
+            <textarea rows="1" aria-label="Query" id="query" placeholder="Ask a question or enter keywords" maxlength="256" required autocomplete="off"></textarea>
+            <button id="clear" class="icon" type="button" aria-label="Clear search"><i data-icon="close"></i></button>
+            <button type="submit" class="primary" id="submit"><span>Search</span><i data-icon="arrow"></i></button>
+          </form>
+          <div class="suggestions" aria-label="Example queries">
+            <span>Try</span>
+            <button data-query="What if my cache expires all at once?">Cache stampedes</button>
+            <button data-query="How can I speed up slow queries?">Slow queries</button>
+            <button data-query="Why is my Kafka consumer falling behind?">Kafka lag</button>
+          </div>
+        </div>
+      </div>
+      <div class="wrap workspace">
+        <div class="results">
+          <div class="toolbar">
+            <div class="summary"><h2>Results</h2><span id="time"></span></div>
+            <div id="modes" role="group" aria-label="Search method">
+              <button data-mode="hybrid" aria-pressed="true"><i data-icon="layers"></i>Hybrid</button>
+              <button data-mode="bm25" aria-pressed="false"><i data-icon="type"></i>Keyword</button>
+              <button data-mode="semantic" aria-pressed="false"><i data-icon="sparkle"></i>Semantic</button>
+            </div>
+          </div>
+          <div id="message" role="status">Loading results…</div>
+          <ol id="hits" aria-label="Ranked notes"></ol>
+        </div>
+        <aside id="inspector" hidden>
+          <div class="panel">
+            <div class="panel-heading">
+              <h2><i data-icon="flow"></i>Rank inspector</h2>
+              <button class="icon" id="help" aria-label="How ranking works"><i data-icon="info"></i></button>
+            </div>
+            <div id="breakdown"></div>
+          </div>
+          <div class="collection"><i data-icon="book"></i><span id="count"></span><span id="model"></span></div>
+        </aside>
+      </div>
+    </div>
+    <div id="bench" hidden>
+      <div class="hero small">
+        <div class="wrap">
+          <h1>Retrieval benchmark</h1>
+          <p>Which method ranks relevant papers highest on the SciFact test set?</p>
+        </div>
+      </div>
+      <div class="wrap" id="report" aria-live="polite"></div>
+    </div>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialogTitle">
+    <button id="dismiss" class="icon" aria-label="Close"><i data-icon="close"></i></button>
+    <div id="dialogContent"></div>
+  </dialog>
+  <noscript>Enable JavaScript to search notes and inspect rankings.</noscript>
+</body>
+</html>
